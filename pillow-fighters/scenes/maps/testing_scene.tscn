@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://bjajq1cdcqnro"]
+
+[ext_resource type="PackedScene" uid="uid://nmk0s6ehvstt" path="res://scenes/player/player_character.tscn" id="1_a1dgq"]
+[ext_resource type="PackedScene" uid="uid://pwpjut55rj55" path="res://scenes/enemies/dummy.tscn" id="2_0s1pr"]
+
+[node name="Node2D" type="Node2D" unique_id=2140346320]
+
+[node name="PlayerCharacter" parent="." unique_id=1921689311 instance=ExtResource("1_a1dgq")]
+
+[node name="Dummy" parent="." unique_id=511219884 instance=ExtResource("2_0s1pr")]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1119590777]
