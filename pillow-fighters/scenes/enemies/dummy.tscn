@@ -5,6 +5,44 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_e1iwr"]
 size = Vector2(40, 40)
 
+[sub_resource type="Animation" id="Animation_5p3ry"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0.6509804, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_3afmq"]
+resource_name = "damage"
+length = 0.4
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4),
+"transitions": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 1),
+"update": 0,
+"values": [Color(1, 0, 0, 1), Color(1, 1, 1, 1), Color(1, 0, 0, 1), Color(1, 1, 1, 1), Color(1, 0, 0, 1), Color(1, 1, 1, 1), Color(1, 0, 0, 1), Color(1, 1, 1, 1), Color(0, 0.6509804, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_niafq"]
+_data = {
+&"RESET": SubResource("Animation_5p3ry"),
+&"damage": SubResource("Animation_3afmq")
+}
+
 [node name="Dummy" type="CharacterBody2D" unique_id=511219884]
 collision_layer = 2
 collision_mask = 2
@@ -26,3 +64,6 @@ offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0.6509804, 1, 1)
+
+[node name="Animator" type="AnimationPlayer" parent="." unique_id=1780000146]
+libraries/ = SubResource("AnimationLibrary_niafq")

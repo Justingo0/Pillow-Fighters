@@ -12,6 +12,8 @@ extends CharacterBody2D
 enum states {idle, attack, dead}
 var state = states.idle
 
+@export var attacking:bool = false
+
 func _physics_process(delta: float) -> void:
 	arm_axis.look_at(get_global_mouse_position())
 	
@@ -36,8 +38,10 @@ func attack():
 	for attacker in attackers:
 		if attacker == self: continue
 		if "take_damage" in attacker:
-			attacker.take_damage(5, 0)
+			attacker.take_damage(5, 450.0, self)
 			hit = true
+	
+	attacking = true
 	
 	if animator.current_animation == "attack_2" or animator.current_animation == "start_attack":
 		animator.play('attack')
@@ -45,7 +49,13 @@ func attack():
 		animator.play('attack_2')
 	else:
 		animator.play('start_attack')
-	velocity = Vector2.from_angle(arm_axis.global_rotation) * 600
+	velocity = Vector2.from_angle(arm_axis.global_rotation) * 500
 
 func _on_attack_cooldown_timeout() -> void:
 	state = states.idle
+
+func _on_hitbox_body_entered(body: Node2D) -> void:
+	if not attacking: return
+	if body is CharacterBody2D:
+		if "take_damage" in body:
+			body.take_damage(5, 450.0, self)

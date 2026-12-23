@@ -2,6 +2,13 @@
 
 [ext_resource type="PackedScene" uid="uid://nmk0s6ehvstt" path="res://scenes/player/player_character.tscn" id="1_a1dgq"]
 [ext_resource type="PackedScene" uid="uid://pwpjut55rj55" path="res://scenes/enemies/dummy.tscn" id="2_0s1pr"]
+[ext_resource type="Script" uid="uid://bv55dnebpmwnk" path="res://scripts/world/bounding_area.gd" id="3_0s1pr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p7o00"]
+size = Vector2(1243, 129)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pj23d"]
+size = Vector2(173, 692)
 
 [node name="Node2D" type="Node2D" unique_id=2140346320]
 
@@ -10,3 +17,48 @@
 [node name="Dummy" parent="." unique_id=511219884 instance=ExtResource("2_0s1pr")]
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1119590777]
+
+[node name="BoundingBox" type="StaticBody2D" parent="." unique_id=1867545579]
+collision_layer = 3
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BoundingBox" unique_id=1779741084]
+position = Vector2(2.5, -388.5)
+shape = SubResource("RectangleShape2D_p7o00")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="BoundingBox" unique_id=1501708678]
+position = Vector2(0, 389)
+shape = SubResource("RectangleShape2D_p7o00")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="BoundingBox" unique_id=4843578]
+position = Vector2(-662.5, 0)
+shape = SubResource("RectangleShape2D_pj23d")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="BoundingBox" unique_id=498110688]
+position = Vector2(662, 0)
+shape = SubResource("RectangleShape2D_pj23d")
+
+[node name="BoundingArea" type="Area2D" parent="." unique_id=1728041154]
+visible = false
+scale = Vector2(0.9601375, 0.9056228)
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("3_0s1pr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BoundingArea" unique_id=88948261]
+position = Vector2(2.5, -388.5)
+shape = SubResource("RectangleShape2D_p7o00")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="BoundingArea" unique_id=1336870777]
+position = Vector2(0, 389)
+shape = SubResource("RectangleShape2D_p7o00")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="BoundingArea" unique_id=1903643008]
+position = Vector2(-662.5, 0)
+shape = SubResource("RectangleShape2D_pj23d")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="BoundingArea" unique_id=448968426]
+position = Vector2(662, 0)
+shape = SubResource("RectangleShape2D_pj23d")
+
+[connection signal="body_entered" from="BoundingArea" to="BoundingArea" method="_on_body_entered"]
