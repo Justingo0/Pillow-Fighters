@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://bc14l0lb3t1sy"]
+
+[ext_resource type="Script" uid="uid://nv5dcsecb6hh" path="res://scripts/ui/network_menu.gd" id="1_kyxtq"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p7o00"]
+bg_color = Color(0.1, 0.1, 0.1, 0.6)
+
+[sub_resource type="LabelSettings" id="LabelSettings_pj23d"]
+font_size = 25
+
+[node name="NetworkMenu" type="Control" unique_id=1153181772]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_kyxtq")
+
+[node name="Actions" type="VBoxContainer" parent="." unique_id=1689877189]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 304.0
+offset_top = 143.0
+offset_right = -304.0
+offset_bottom = -143.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 28
+
+[node name="Server" type="Button" parent="Actions" unique_id=891191172]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 46
+text = "Start Server"
+
+[node name="Client" type="Button" parent="Actions" unique_id=2142485990]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 46
+text = "Start Client"
+
+[node name="ActionLabel" type="Label" parent="." unique_id=2116682949]
+visible = false
+layout_mode = 0
+offset_right = 202.0
+offset_bottom = 35.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_p7o00")
+text = "SERVER STARTED"
+label_settings = SubResource("LabelSettings_pj23d")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="Actions/Server" to="." method="_on_server_pressed"]
+[connection signal="pressed" from="Actions/Client" to="." method="_on_client_pressed"]

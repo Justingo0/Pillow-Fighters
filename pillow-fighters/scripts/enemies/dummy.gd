@@ -14,10 +14,22 @@ func _physics_process(delta: float) -> void:
 	velocity = knockback_velocity
 	move_and_slide()
 
-func take_damage(damage_dealt:int, knockback:float, attacker:Node2D):
-	if state == states.dead: return
+func take_damage(damage_dealt:int, knockback:float, attacker_peer_id:int):
+	server_damage.rpc_id(1, damage_dealt, knockback, attacker_peer_id)
+
+@rpc("any_peer", "call_local", "reliable")
+func server_damage(damage_dealt:int, knockback:float, attacker_peer_id:int):
+	if not multiplayer.is_server(): return
+	if state == states.dead or (animator.current_animation == "damage" and animator.is_playing()): return
 	health -= damage_dealt
-	apply_knockback(knockback*0.6, attacker)
+	var attacker = get_tree().current_scene.get_node(str(attacker_peer_id))
+	apply_knockback(knockback, attacker)
+	
+	client_damage.rpc(health)
+
+@rpc("authority", "call_local", "reliable")
+func client_damage(new_health:int):
+	health = new_health
 	animator.play("damage")
 	var init = $ColorRect.position
 	for i in range(10):

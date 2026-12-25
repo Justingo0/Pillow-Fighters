@@ -43,6 +43,14 @@ _data = {
 &"damage": SubResource("Animation_3afmq")
 }
 
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_5p3ry"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath("ColorRect:color")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+
 [node name="Dummy" type="CharacterBody2D" unique_id=511219884]
 collision_layer = 2
 collision_mask = 2
@@ -67,3 +75,6 @@ color = Color(0, 0.6509804, 1, 1)
 
 [node name="Animator" type="AnimationPlayer" parent="." unique_id=1780000146]
 libraries/ = SubResource("AnimationLibrary_niafq")
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1876631613]
+replication_config = SubResource("SceneReplicationConfig_5p3ry")
