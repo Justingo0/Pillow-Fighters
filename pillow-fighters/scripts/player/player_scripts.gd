@@ -3,18 +3,28 @@ extends CharacterBody2D
 @onready var arm_axis = $ArmAxis
 @onready var hitbox = $ArmAxis/Hitbox
 
+@onready var body: ColorRect = $Body
+
+@onready var animator: AnimationPlayer = $Animator
+
+@onready var invincibility_timer: Timer = $InvincibilityTimer
+@onready var stun_timer: Timer = $StunTimer
+
 @export var type:FighterStats
 
-enum states {idle, attack, dead}
+enum states {idle, stunned, dead}
 var state = states.idle
 
 @export var swing_velocity:float
+@export var health:int = 100
 
 var last_rotation := 0.0
 var current_rotation := 0.0
 
 var hitbox_contacts := []
-var mouse_pos
+var mouse_pos := Vector2.ZERO
+
+var knockback_velocity:Vector2
 
 func _enter_tree() -> void:
 	set_multiplayer_authority(name.to_int())
@@ -22,6 +32,7 @@ func _enter_tree() -> void:
 func _ready() -> void:
 	current_rotation = arm_axis.rotation
 	last_rotation = arm_axis.rotation
+	print("Client #" + name + " Initialized.")
 
 func _physics_process(delta: float) -> void:
 	if not is_multiplayer_authority(): return
@@ -31,14 +42,10 @@ func _physics_process(delta: float) -> void:
 	arm_axis.rotation = current_rotation
 	swing_velocity = abs(arm_axis.rotation - last_rotation)
 	if swing_velocity > type.SWING_VELOCITY:
-		#print(swing_velocity)
-		for contact in hitbox_contacts:
+		for contact in hitbox_contacts.duplicate():
 			if contact and contact is CharacterBody2D and contact.has_method("take_damage"):
 				contact.take_damage(5, 550.0, name.to_int())
 				hitbox_contacts.erase(contact)
-	#if swing_velocity > 0.25:
-		#print(swing_velocity)
-	#print(arm_axis.rotation_degrees)
 	last_rotation = current_rotation
 	
 	movement(delta)
@@ -46,44 +53,63 @@ func _physics_process(delta: float) -> void:
 
 func movement(delta:float):
 	var input_dir = Input.get_vector("moveLeft", "moveRight", "moveUp", "moveDown")
-	var target_velocity = (type.SPEED*400) * delta * input_dir * (0.25 if state == states.attack else 1.0)
-	velocity = velocity.move_toward(target_velocity, type.SPEED)
+	var target_velocity = (type.SPEED*400) * delta * input_dir
+	if state == states.stunned:
+		knockback_velocity = knockback_velocity.move_toward(Vector2.ZERO, (type.SPEED*50)*delta)
+		velocity = knockback_velocity
+		return
+	velocity = velocity.move_toward(target_velocity, (type.SPEED*50)*delta)
 
-#func attack():
-	#if not attack_cooldown.is_stopped(): return
-	#state = states.attack
-	#attack_cooldown.start()
-	#
-	#var attackers = hitbox.get_overlapping_bodies()
-	#var hit = false
-	#for attacker in attackers:
-		#if attacker == self: continue
-		#if "take_damage" in attacker:
-			#attacker.take_damage(5, 450.0, self)
-			#hit = true
-	#
-	#attacking = true
-	#
-	#if animator.current_animation == "attack_2" or animator.current_animation == "start_attack":
-		#animator.play('attack')
-	#elif animator.current_animation == "attack":
-		#animator.play('attack_2')
-	#else:
-		#animator.play('start_attack')
-	#velocity = Vector2.from_angle(arm_axis.global_rotation) * 500
+func take_damage(damage_dealt:int, knockback:float, attacker_peer_id:int):
+	server_damage.rpc_id(1, damage_dealt, knockback, attacker_peer_id)
 
-func _on_attack_cooldown_timeout() -> void:
+@rpc("any_peer", "call_local", "reliable")
+func server_damage(damage_dealt:int, knockback:float, attacker_peer_id:int):
+	if not multiplayer.is_server(): return
+	if state == states.dead or not invincibility_timer.is_stopped(): return
+	
+	health -= damage_dealt
+	invincibility_timer.start()
+	
+	var verified_attacker_id := multiplayer.get_remote_sender_id()
+	client_damage.rpc(health, knockback, verified_attacker_id)
+
+@rpc("any_peer", "call_local", "reliable")
+func client_damage(new_health:int, knockback:float, attacker_peer_id:int) -> void:
+	if multiplayer.get_remote_sender_id() != 1: return
+	
+	health = new_health
+	state = states.stunned
+	stun_timer.start()
+	
+	var attacker = get_tree().current_scene.get_node_or_null(str(attacker_peer_id))
+	if attacker:
+		apply_knockback(knockback, attacker)
+	
+	animator.play("damage")
+	var init = body.position
+	for i in range(10):
+		body.position = GameFunctions.get_shake_pos(6, init)
+		await get_tree().process_frame
+	body.position = init
+
+func apply_knockback(force:float, attacker:Node2D) -> void:
+	velocity = Vector2.ZERO
+	var direction = global_position.direction_to(attacker.global_position)
+	knockback_velocity = -direction*force
+
+func _on_hitbox_body_entered(collider: Node2D) -> void:
+	if not is_multiplayer_authority(): return
+	if collider == self: return
+	if collider is CharacterBody2D:
+		if not collider in hitbox_contacts:
+			hitbox_contacts.append(collider)
+
+func _on_hitbox_body_exited(collider: Node2D) -> void:
+	if not is_multiplayer_authority(): return
+	if collider is CharacterBody2D:
+		if collider in hitbox_contacts:
+			hitbox_contacts.erase(collider)
+
+func _on_stun_timer_timeout() -> void:
 	state = states.idle
-
-func _on_hitbox_body_entered(body: Node2D) -> void:
-	if swing_velocity < type.SWING_VELOCITY: return
-	if body is CharacterBody2D:
-		if not body in hitbox_contacts:
-			hitbox_contacts.append(body)
-		#if "take_damage" in body:
-			#body.take_damage(5, 550.0, self)
-
-func _on_bounding_area_body_exited(body: Node2D) -> void:
-	if body is CharacterBody2D:
-		if body in hitbox_contacts:
-			hitbox_contacts.erase(body)
