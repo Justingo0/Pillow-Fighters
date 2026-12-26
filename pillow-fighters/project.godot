@@ -24,6 +24,10 @@ NetworkHandler="*uid://blnt30b05hhdk"
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
+[global_group]
+
+Player=""
+
 [input]
 
 moveLeft={

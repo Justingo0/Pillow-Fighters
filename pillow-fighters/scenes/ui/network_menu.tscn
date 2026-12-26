@@ -1,12 +1,38 @@
 [gd_scene format=3 uid="uid://bc14l0lb3t1sy"]
 
 [ext_resource type="Script" uid="uid://nv5dcsecb6hh" path="res://scripts/ui/network_menu.gd" id="1_kyxtq"]
+[ext_resource type="FontFile" uid="uid://dgxo6rd4ykpwq" path="res://assets/vfx/main.otf" id="2_pr0yb"]
+[ext_resource type="Texture2D" uid="uid://do0f4l21v6dm7" path="res://assets/ui/menu_background.png" id="3_fyht5"]
+[ext_resource type="Script" uid="uid://da3gsemwp2hns" path="res://scripts/ui/button_hover.gd" id="4_csksj"]
+[ext_resource type="Texture2D" uid="uid://chak744ukyx3d" path="res://assets/ui/menu_outline.png" id="5_ih1aw"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p7o00"]
-bg_color = Color(0.1, 0.1, 0.1, 0.6)
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hxrvi"]
+texture = ExtResource("3_fyht5")
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+region_rect = Rect2(0, 0, 80, 80)
 
-[sub_resource type="LabelSettings" id="LabelSettings_pj23d"]
-font_size = 25
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pr0yb"]
+bg_color = Color(0, 0, 0, 0.34117648)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kyxtq"]
+bg_color = Color(0, 0, 0, 0.24705882)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wew43"]
+bg_color = Color(0, 0, 0, 0.23529412)
+
+[sub_resource type="LabelSettings" id="LabelSettings_p7o00"]
+font_size = 38
+
+[sub_resource type="LabelSettings" id="LabelSettings_kyxtq"]
+font_size = 20
+font_color = Color(1, 1, 1, 0.48235294)
+
+[sub_resource type="LabelSettings" id="LabelSettings_wew43"]
+font_size = 28
+
+[sub_resource type="LabelSettings" id="LabelSettings_nj2mb"]
+font_size = 21
 
 [node name="NetworkMenu" type="Control" unique_id=1153181772]
 layout_mode = 3
@@ -25,33 +51,331 @@ anchor_bottom = 1.0
 offset_left = 304.0
 offset_top = 143.0
 offset_right = -304.0
-offset_bottom = -143.0
+offset_bottom = -158.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 28
 
-[node name="Server" type="Button" parent="Actions" unique_id=891191172]
+[node name="Create" type="Button" parent="Actions" unique_id=891191172]
+modulate = Color(1, 1, 0.29803923, 1)
+texture_filter = 1
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_font_sizes/font_size = 46
-text = "Start Server"
+offset_transform_enabled = true
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_disabled_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.4509804, 0.4509804, 0.4509804, 1)
+theme_override_constants/outline_size = 24
+theme_override_fonts/font = ExtResource("2_pr0yb")
+theme_override_font_sizes/font_size = 60
+theme_override_styles/normal = SubResource("StyleBoxTexture_hxrvi")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_hxrvi")
+theme_override_styles/hover = SubResource("StyleBoxTexture_hxrvi")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_hxrvi")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_hxrvi")
+theme_override_styles/focus = SubResource("StyleBoxTexture_hxrvi")
+text = "Create Server"
+script = ExtResource("4_csksj")
+tween_speed = 0.1
+tween_scale = Vector2(1.05, 1.05)
+tween_scale_indent = Vector2(0.95, 0.95)
 
-[node name="Client" type="Button" parent="Actions" unique_id=2142485990]
+[node name="Outline" type="NinePatchRect" parent="Actions/Create" unique_id=824874149]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_ih1aw")
+region_rect = Rect2(0, 0, 240, 240)
+patch_margin_left = 80
+patch_margin_top = 80
+patch_margin_right = 80
+patch_margin_bottom = 80
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[node name="Join" type="Button" parent="Actions" unique_id=2142485990]
+modulate = Color(0.3529412, 1, 1, 1)
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_font_sizes/font_size = 46
-text = "Start Client"
+offset_transform_enabled = true
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_disabled_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.4509804, 0.4509804, 0.4509804, 1)
+theme_override_constants/outline_size = 24
+theme_override_fonts/font = ExtResource("2_pr0yb")
+theme_override_font_sizes/font_size = 60
+theme_override_styles/normal = SubResource("StyleBoxTexture_hxrvi")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_hxrvi")
+theme_override_styles/hover = SubResource("StyleBoxTexture_hxrvi")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_hxrvi")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_hxrvi")
+theme_override_styles/focus = SubResource("StyleBoxTexture_hxrvi")
+text = "Join Server"
+script = ExtResource("4_csksj")
+tween_speed = 0.1
+tween_scale = Vector2(1.05, 1.05)
+tween_scale_indent = Vector2(0.95, 0.95)
 
-[node name="ActionLabel" type="Label" parent="." unique_id=2116682949]
+[node name="Outline" type="NinePatchRect" parent="Actions/Join" unique_id=1069309711]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_ih1aw")
+region_rect = Rect2(0, 0, 240, 240)
+patch_margin_left = 80
+patch_margin_top = 80
+patch_margin_right = 80
+patch_margin_bottom = 80
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[node name="LineEdit" type="LineEdit" parent="Actions/Join" unique_id=1199680251]
 visible = false
-layout_mode = 0
-offset_right = 202.0
-offset_bottom = 35.0
-theme_override_styles/normal = SubResource("StyleBoxFlat_p7o00")
-text = "SERVER STARTED"
-label_settings = SubResource("LabelSettings_pj23d")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_mode = 1
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_uneditable_color = Color(1, 1, 1, 1)
+theme_override_colors/font_selected_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.4509804, 0.4509804, 0.4509804, 1)
+theme_override_colors/font_placeholder_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 24
+theme_override_fonts/font = ExtResource("2_pr0yb")
+theme_override_font_sizes/font_size = 60
+theme_override_styles/normal = SubResource("StyleBoxFlat_pr0yb")
+placeholder_text = "Enter IP Address"
+alignment = 1
+emoji_menu_enabled = false
+select_all_on_focus = true
+
+[node name="ServerPanel" type="Control" parent="." unique_id=1080221919]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PlayersContainer" type="Panel" parent="ServerPanel" unique_id=1133364813]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 58.0
+offset_top = 50.0
+offset_right = -316.0
+offset_bottom = -123.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_kyxtq")
+
+[node name="Container" type="VBoxContainer" parent="ServerPanel/PlayersContainer" unique_id=311149508]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 15
+
+[node name="Template" type="Panel" parent="ServerPanel/PlayersContainer/Container" unique_id=170279151]
+custom_maximum_size = Vector2(-1, 86.11)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_wew43")
+
+[node name="Identity" type="VBoxContainer" parent="ServerPanel/PlayersContainer/Container/Template" unique_id=1926163892]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_right = -24.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Name" type="Label" parent="ServerPanel/PlayersContainer/Container/Template/Identity" unique_id=118877208]
+layout_mode = 2
+size_flags_vertical = 6
+text = "Justingo0"
+label_settings = SubResource("LabelSettings_p7o00")
+vertical_alignment = 1
+
+[node name="Description" type="Label" parent="ServerPanel/PlayersContainer/Container/Template/Identity" unique_id=895203066]
+layout_mode = 2
+size_flags_vertical = 6
+text = "Host"
+label_settings = SubResource("LabelSettings_kyxtq")
+vertical_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ServerPanel/PlayersContainer/Container/Template" unique_id=1392334370]
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -172.0
+offset_top = 11.0
+offset_right = -10.0
+offset_bottom = -11.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_constants/separation = 12
+
+[node name="Kick" type="Button" parent="ServerPanel/PlayersContainer/Container/Template/HBoxContainer" unique_id=13786442]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "kick"
+
+[node name="Transfer" type="Button" parent="ServerPanel/PlayersContainer/Container/Template/HBoxContainer" unique_id=386389701]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+text = "transfer "
+autowrap_mode = 3
+
+[node name="GameRules" type="Panel" parent="ServerPanel" unique_id=1323311302]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 866.0
+offset_top = 50.0
+offset_right = -60.0
+offset_bottom = -41.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_kyxtq")
+
+[node name="Container" type="VBoxContainer" parent="ServerPanel/GameRules" unique_id=461231434]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 7.0
+offset_right = -7.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+
+[node name="Title" type="Label" parent="ServerPanel/GameRules/Container" unique_id=1505790241]
+layout_mode = 2
+text = "GAME RULES"
+label_settings = SubResource("LabelSettings_wew43")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[connection signal="pressed" from="Actions/Server" to="." method="_on_server_pressed"]
-[connection signal="pressed" from="Actions/Client" to="." method="_on_client_pressed"]
+[node name="Game" type="Label" parent="ServerPanel/GameRules/Container" unique_id=1610896208]
+layout_mode = 2
+text = "Game"
+label_settings = SubResource("LabelSettings_nj2mb")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PillowScale" type="Label" parent="ServerPanel/GameRules/Container" unique_id=1700873195]
+layout_mode = 2
+text = "Pillow Scale: X/Y"
+
+[node name="HSlider" type="HSlider" parent="ServerPanel/GameRules/Container/PillowScale" unique_id=1766671109]
+layout_mode = 0
+offset_top = 24.0
+offset_right = 212.0
+offset_bottom = 40.0
+min_value = 1.0
+max_value = 10.0
+value = 1.0
+scrollable = false
+ticks_position = 3
+
+[node name="PlayerSpeed" type="Label" parent="ServerPanel/GameRules/Container" unique_id=82241253]
+layout_mode = 2
+text = "Player Speed: X/Y"
+
+[node name="HSlider" type="HSlider" parent="ServerPanel/GameRules/Container/PlayerSpeed" unique_id=1086624885]
+layout_mode = 0
+offset_top = 24.0
+offset_right = 212.0
+offset_bottom = 40.0
+min_value = 20.0
+value = 50.0
+scrollable = false
+ticks_position = 3
+
+[node name="KnockbackMultiplier" type="Label" parent="ServerPanel/GameRules/Container" unique_id=1562079401]
+layout_mode = 2
+text = "Knockback Multiplier: X/Y"
+
+[node name="HSlider" type="HSlider" parent="ServerPanel/GameRules/Container/KnockbackMultiplier" unique_id=1937673080]
+layout_mode = 0
+offset_top = 24.0
+offset_right = 212.0
+offset_bottom = 40.0
+min_value = 1.0
+max_value = 5.0
+value = 1.0
+scrollable = false
+ticks_position = 3
+
+[node name="Button" type="HBoxContainer" parent="ServerPanel" unique_id=1437836364]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 57.0
+offset_top = -104.0
+offset_right = -317.0
+offset_bottom = -41.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 29
+
+[node name="Start" type="Button" parent="ServerPanel/Button" unique_id=1723950040]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 27
+text = "Start Game"
+
+[node name="Leave" type="Button" parent="ServerPanel/Button" unique_id=1943523415]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 27
+text = "Leave"
+
+[node name="JoinPanel" type="Control" parent="." unique_id=72310317]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[connection signal="pressed" from="Actions/Create" to="." method="_on_server_pressed"]
+[connection signal="pressed" from="Actions/Join" to="." method="_on_client_pressed"]
+[connection signal="editing_toggled" from="Actions/Join/LineEdit" to="." method="_on_line_edit_editing_toggled"]
+[connection signal="focus_exited" from="Actions/Join/LineEdit" to="." method="_on_line_edit_focus_exited"]
+[connection signal="text_submitted" from="Actions/Join/LineEdit" to="." method="_on_line_edit_text_submitted"]

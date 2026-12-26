@@ -1,0 +1,117 @@
+[gd_scene format=3 uid="uid://6qab5n14eelr"]
+
+[ext_resource type="Script" uid="uid://daa0dwtni3fa" path="res://scripts/ui/game_menu.gd" id="1_5s0hc"]
+[ext_resource type="FontFile" uid="uid://dgxo6rd4ykpwq" path="res://assets/vfx/main.otf" id="2_6jy2e"]
+[ext_resource type="Texture2D" uid="uid://do0f4l21v6dm7" path="res://assets/ui/menu_background.png" id="3_vtvlb"]
+[ext_resource type="Script" uid="uid://da3gsemwp2hns" path="res://scripts/ui/button_hover.gd" id="4_g8oa6"]
+[ext_resource type="Texture2D" uid="uid://cas6dekfbuicj" path="res://assets/ui/menu_background_small.png" id="5_g8oa6"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g8oa6"]
+bg_color = Color(0.34117648, 0.30980393, 1, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pj23d"]
+texture = ExtResource("3_vtvlb")
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+modulate_color = Color(0.34117648, 0.30980393, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p7o00"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.34117648, 0.30980393, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3rbob"]
+bg_color = Color(1, 0, 0, 0)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(1, 0, 0.25490198, 1)
+
+[node name="GameMenu" type="Control" unique_id=966380266]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_5s0hc")
+
+[node name="HealthBar" type="ProgressBar" parent="." unique_id=1227234418]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 299.0
+offset_top = -68.0
+offset_right = -299.0
+offset_bottom = -23.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("2_6jy2e")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/background = SubResource("StyleBoxFlat_g8oa6")
+theme_override_styles/fill = SubResource("StyleBoxTexture_pj23d")
+step = 1.0
+value = 50.0
+
+[node name="Outline" type="Panel" parent="HealthBar" unique_id=1669725002]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_p7o00")
+
+[node name="Leave" type="Button" parent="." unique_id=1993463781]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -154.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = 73.0
+grow_horizontal = 0
+offset_transform_enabled = true
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_disabled_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_6jy2e")
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxFlat_3rbob")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_3rbob")
+theme_override_styles/hover = SubResource("StyleBoxFlat_3rbob")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_3rbob")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_3rbob")
+theme_override_styles/focus = SubResource("StyleBoxFlat_3rbob")
+text = "Leave"
+script = ExtResource("4_g8oa6")
+tween_speed = 0.1
+tween_scale = Vector2(1.05, 1.05)
+tween_scale_indent = Vector2(0.95, 0.95)
+
+[node name="TextureRect" type="TextureRect" parent="Leave" unique_id=1915720061]
+modulate = Color(1, 0, 0.25490198, 1)
+show_behind_parent = true
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_g8oa6")
+expand_mode = 1
+stretch_mode = 1
+
+[connection signal="pressed" from="Leave" to="." method="_on_leave_pressed"]

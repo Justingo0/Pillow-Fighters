@@ -1,8 +1,9 @@
 extends CharacterBody2D
 
 @onready var animator = $Animator
-
 @onready var invincibility_timer: Timer = $InvincibilityTimer
+@onready var color_rect: Sprite2D = $Body
+@onready var damage_indicator = preload("uid://cl4rrowfxo4ni")
 
 var health = 99999
 
@@ -10,6 +11,10 @@ var knockback_velocity: Vector2 = Vector2.ZERO
 
 enum states {idle, dead}
 @export var state = states.idle
+
+func _ready() -> void:
+	NetworkHandler.on_disconnect.connect(func():
+		global_position = Vector2.ZERO)
 
 func _physics_process(delta: float) -> void:
 	knockback_velocity = knockback_velocity.move_toward(Vector2.ZERO, 1400 * delta)
@@ -28,17 +33,21 @@ func server_damage(damage_dealt:int, knockback:float, attacker_peer_id:int) -> v
 	apply_knockback(knockback, attacker)
 	invincibility_timer.start()
 	
-	client_damage.rpc(health)
+	client_damage.rpc(health, damage_dealt)
 
 @rpc("authority", "call_local", "reliable")
-func client_damage(new_health:int) -> void:
-	health = new_health
+func client_damage(new_health:int, damage_dealth:int) -> void:
 	animator.play("damage")
-	var init = $ColorRect.position
+	var init = color_rect.position
 	for i in range(10):
-		$ColorRect.position = GameFunctions.get_shake_pos(6, init)
+		color_rect.position = GameFunctions.get_shake_pos(6, init)
 		await get_tree().process_frame
-	$ColorRect.position = init
+	color_rect.position = init
+	var ind = damage_indicator.instantiate()
+	ind.get_child(0).text = str(damage_dealth)
+	ind.global_position = global_position
+	get_tree().current_scene.add_child(ind)
+	health = new_health
 
 func apply_knockback(force:float, attacker:Node2D) -> void:
 	velocity = Vector2.ZERO

@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://cl4rrowfxo4ni"]
+
+[ext_resource type="Script" uid="uid://cc5kux6cog15p" path="res://scripts/ui/damage_indicator.gd" id="1_jx630"]
+[ext_resource type="FontFile" uid="uid://dgxo6rd4ykpwq" path="res://assets/vfx/main.otf" id="1_rqk2v"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_5aew4"]
+font = ExtResource("1_rqk2v")
+font_size = 18
+outline_size = 10
+outline_color = Color(0, 0, 0, 1)
+
+[node name="DamageIndicator" type="Node2D" unique_id=176709405]
+z_index = 20
+script = ExtResource("1_jx630")
+
+[node name="Label" type="Label" parent="." unique_id=706077556]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "42.12"
+label_settings = SubResource("LabelSettings_5aew4")
