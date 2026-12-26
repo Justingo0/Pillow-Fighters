@@ -64,6 +64,11 @@ type = ExtResource("2_eebfp")
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1415761748]
 replication_config = SubResource("SceneReplicationConfig_eebfp")
 
+[node name="LoadTime" type="Timer" parent="." unique_id=574669293]
+wait_time = 0.6
+one_shot = true
+autostart = true
+
 [node name="InvincibilityTimer" type="Timer" parent="." unique_id=856028972]
 wait_time = 0.6
 one_shot = true

@@ -8,6 +8,7 @@ extends CharacterBody2D
 @onready var animator: AnimationPlayer = $Animator
 @onready var invincibility_timer: Timer = $InvincibilityTimer
 @onready var stun_timer: Timer = $StunTimer
+@onready var load_time: Timer = $LoadTime
 
 @export var type:FighterStats
 
@@ -48,7 +49,7 @@ func _physics_process(delta: float) -> void:
 	current_rotation = lerp_angle(current_rotation, Vector2.ZERO.angle_to_point(mouse_pos), 10*delta)
 	arm_axis.rotation = current_rotation
 	swing_velocity = abs(arm_axis.rotation - last_rotation)
-	if swing_velocity > type.SWING_VELOCITY:
+	if swing_velocity > type.SWING_VELOCITY and load_time.is_stopped():
 		for contact in hitbox_contacts.duplicate():
 			if contact and contact is CharacterBody2D and contact.has_method("take_damage"):
 				swing_velocity = min(0.3, swing_velocity)
