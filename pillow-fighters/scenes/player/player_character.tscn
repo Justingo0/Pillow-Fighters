@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://nmk0s6ehvstt"]
 
 [ext_resource type="Script" uid="uid://b66jav70tb4q1" path="res://scripts/player/player_scripts.gd" id="1_auamg"]
-[ext_resource type="Resource" uid="uid://di8efsp1v153t" path="res://resources/data/FightingStats/basic.tres" id="2_eebfp"]
 [ext_resource type="Texture2D" uid="uid://44a8c6hrruik" path="res://assets/player/player.png" id="3_e1j0t"]
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_eebfp"]
@@ -29,6 +28,18 @@ tracks/0/keys = {
 "update": 0,
 "values": [Color(0, 1, 0, 0)]
 }
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
 
 [sub_resource type="Animation" id="Animation_e1j0t"]
 resource_name = "damage"
@@ -46,20 +57,48 @@ tracks/0/keys = {
 "values": [Color(1, 0, 0, 1), Color(1, 1, 1, 1), Color(1, 0, 0, 1), Color(1, 1, 1, 1), Color(1, 0, 0, 1), Color(1, 1, 1, 1), Color(1, 0, 0, 1), Color(1, 1, 1, 1), Color(0, 1, 0, 0)]
 }
 
+[sub_resource type="Animation" id="Animation_s66ro"]
+resource_name = "death"
+length = 0.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Body/Body:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4),
+"transitions": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 1),
+"update": 0,
+"values": [Color(1, 0, 0, 1), Color(1, 1, 1, 1), Color(1, 0, 0, 1), Color(1, 1, 1, 1), Color(1, 0, 0, 1), Color(1, 1, 1, 1), Color(1, 0, 0, 1), Color(1, 1, 1, 1), Color(0, 1, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.1, 0.4),
+"transitions": PackedFloat32Array(2, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(0, 0)]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_s66ro"]
 _data = {
 &"RESET": SubResource("Animation_eebfp"),
-&"damage": SubResource("Animation_e1j0t")
+&"damage": SubResource("Animation_e1j0t"),
+&"death": SubResource("Animation_s66ro")
 }
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pj23d"]
-size = Vector2(83, 38.000034)
+size = Vector2(83, 36.000034)
 
 [node name="PlayerCharacter" type="CharacterBody2D" unique_id=1921689311 groups=["Player"]]
 z_index = 1
 motion_mode = 1
 script = ExtResource("1_auamg")
-type = ExtResource("2_eebfp")
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1415761748]
 replication_config = SubResource("SceneReplicationConfig_eebfp")
@@ -75,7 +114,7 @@ one_shot = true
 autostart = true
 
 [node name="StunTimer" type="Timer" parent="." unique_id=919304193]
-wait_time = 0.4
+wait_time = 0.35
 one_shot = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=590177160]
@@ -83,6 +122,7 @@ shape = SubResource("RectangleShape2D_p7o00")
 
 [node name="Body" type="Sprite2D" parent="." unique_id=704991102]
 texture_filter = 1
+use_parent_material = true
 scale = Vector2(2.5, 2.5)
 texture = ExtResource("3_e1j0t")
 
@@ -106,6 +146,17 @@ rotation = 6.2831855
 
 [node name="AnimAxis" type="Node2D" parent="ArmAxis" unique_id=183564226]
 
+[node name="Outline" type="ColorRect" parent="ArmAxis/AnimAxis" unique_id=2133823662]
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 32.0
+offset_top = -13.0
+offset_right = 80.0
+offset_bottom = 13.0
+grow_vertical = 2
+color = Color(0.5330367, 0.5330367, 0.5330367, 1)
+
 [node name="ColorRect" type="ColorRect" parent="ArmAxis/AnimAxis" unique_id=40574722]
 anchors_preset = 4
 anchor_top = 0.5
@@ -117,12 +168,11 @@ offset_bottom = 10.0
 grow_vertical = 2
 
 [node name="Hitbox" type="Area2D" parent="ArmAxis" unique_id=1328223811]
-position = Vector2(43, 9.536743e-06)
+position = Vector2(42, -7.343513e-06)
 collision_layer = 3
 collision_mask = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ArmAxis/Hitbox" unique_id=1440157788]
-position = Vector2(0.5, -9.094947e-13)
 shape = SubResource("RectangleShape2D_pj23d")
 debug_color = Color(0.93333334, 0, 0, 0.41960785)
 

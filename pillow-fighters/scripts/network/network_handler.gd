@@ -23,7 +23,7 @@ func start_server() -> void:
 	multiplayer.multiplayer_peer = peer
 	on_connection_success.emit()
 	
-	get_tree().current_scene.get_node("MultiplayerSpawner").spawn_server_player()
+	#get_tree().current_scene.get_node("MultiplayerSpawner").spawn_server_player()
 	#await get_tree().create_timer(0.2).timeout
 	#get_tree().current_scene.get_node("MultiplayerSpawner").spawned.emit(get_tree().current_scene.get_node("1"))
 

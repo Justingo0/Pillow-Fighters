@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="FighterStats" format=3 uid="uid://dqvdd6dpvdl3b"]
+
+[ext_resource type="Script" uid="uid://oho5v8ffvu5s" path="res://resources/managers/fighters/fighter_stats.gd" id="1_pxjpa"]
+
+[resource]
+script = ExtResource("1_pxjpa")
+NAME = "Tank"
+SPEED = 35.0
+DAMAGE_MULTIPLIER = 2.0
+SWING_VELOCITY = 0.2
+PILLOW_LENGTH = 100.0
+metadata/_custom_type_script = "uid://oho5v8ffvu5s"

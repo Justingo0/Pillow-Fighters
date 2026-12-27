@@ -2,15 +2,16 @@
 
 [ext_resource type="Script" uid="uid://daa0dwtni3fa" path="res://scripts/ui/game_menu.gd" id="1_5s0hc"]
 [ext_resource type="FontFile" uid="uid://dgxo6rd4ykpwq" path="res://assets/vfx/main.otf" id="2_6jy2e"]
-[ext_resource type="Texture2D" uid="uid://do0f4l21v6dm7" path="res://assets/ui/menu_background.png" id="3_vtvlb"]
 [ext_resource type="Script" uid="uid://da3gsemwp2hns" path="res://scripts/ui/button_hover.gd" id="4_g8oa6"]
 [ext_resource type="Texture2D" uid="uid://cas6dekfbuicj" path="res://assets/ui/menu_background_small.png" id="5_g8oa6"]
+[ext_resource type="Material" uid="uid://clmj4vvoovrr2" path="res://assets/vfx/shaders/materials/grayscale.tres" id="6_3rbob"]
+[ext_resource type="Script" uid="uid://bwu80e0gb4ajd" path="res://scripts/ui/class_selection.gd" id="6_bpafv"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g8oa6"]
 bg_color = Color(0.34117648, 0.30980393, 1, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pj23d"]
-texture = ExtResource("3_vtvlb")
+texture = ExtResource("5_g8oa6")
 axis_stretch_horizontal = 2
 axis_stretch_vertical = 2
 modulate_color = Color(0.34117648, 0.30980393, 1, 1)
@@ -23,6 +24,10 @@ border_width_right = 4
 border_width_bottom = 4
 border_color = Color(0.34117648, 0.30980393, 1, 1)
 
+[sub_resource type="LabelSettings" id="LabelSettings_p7o00"]
+font = ExtResource("2_6jy2e")
+font_size = 30
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3rbob"]
 bg_color = Color(1, 0, 0, 0)
 border_width_left = 4
@@ -30,6 +35,63 @@ border_width_top = 4
 border_width_right = 4
 border_width_bottom = 4
 border_color = Color(1, 0, 0.25490198, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bpafv"]
+bg_color = Color(1, 0, 0, 0)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(1, 0.5058824, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1djrs"]
+bg_color = Color(1, 0, 0, 0)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0, 0.8311848, 0.15919769, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nrj1f"]
+bg_color = Color(0.1, 0.1, 0.1, 0.6)
+
+[sub_resource type="LabelSettings" id="LabelSettings_wew43"]
+font = ExtResource("2_6jy2e")
+font_size = 35
+
+[sub_resource type="LabelSettings" id="LabelSettings_t5fij"]
+font = ExtResource("2_6jy2e")
+font_size = 23
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ioip1"]
+bg_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pj23d"]
+bg_color = Color(2.5027991e-06, 0.6515189, 0.88634384, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1rrd4"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yyry6"]
+bg_color = Color(1, 0, 0, 0)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(1, 0, 0.25490198, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ah5xx"]
+bg_color = Color(1, 0, 0, 0)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.34117648, 0.30980393, 1, 1)
 
 [node name="GameMenu" type="Control" unique_id=966380266]
 layout_mode = 3
@@ -59,6 +121,7 @@ theme_override_styles/background = SubResource("StyleBoxFlat_g8oa6")
 theme_override_styles/fill = SubResource("StyleBoxTexture_pj23d")
 step = 1.0
 value = 50.0
+show_percentage = false
 
 [node name="Outline" type="Panel" parent="HealthBar" unique_id=1669725002]
 layout_mode = 1
@@ -69,17 +132,32 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_p7o00")
 
+[node name="Percentage" type="Label" parent="HealthBar" unique_id=439620705]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "50/100"
+label_settings = SubResource("LabelSettings_p7o00")
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="Leave" type="Button" parent="." unique_id=1993463781]
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -154.0
-offset_top = 20.0
-offset_right = -20.0
-offset_bottom = 73.0
+offset_left = -130.0
+offset_top = -4.0
+offset_right = 4.0
+offset_bottom = 49.0
 grow_horizontal = 0
+pivot_offset_ratio = Vector2(1, 0)
 offset_transform_enabled = true
+offset_transform_pivot_ratio = Vector2(1, 0)
+mouse_default_cursor_shape = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
 theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
@@ -114,4 +192,704 @@ texture = ExtResource("5_g8oa6")
 expand_mode = 1
 stretch_mode = 1
 
+[node name="Code" type="Button" parent="." unique_id=798796065]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -1156.0
+offset_top = -4.0
+offset_right = -975.0
+offset_bottom = 33.0
+grow_horizontal = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_disabled_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_6jy2e")
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxFlat_bpafv")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_bpafv")
+theme_override_styles/hover = SubResource("StyleBoxFlat_bpafv")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_bpafv")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_bpafv")
+theme_override_styles/focus = SubResource("StyleBoxFlat_bpafv")
+text = "ip code here"
+
+[node name="TextureRect" type="TextureRect" parent="Code" unique_id=109893209]
+modulate = Color(1, 0.5058824, 0, 1)
+show_behind_parent = true
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_g8oa6")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="Grayscale" type="ColorRect" parent="." unique_id=1149076336]
+material = ExtResource("6_3rbob")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ClassSelector" type="Control" parent="." unique_id=2098595951]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Title" type="RichTextLabel" parent="ClassSelector" unique_id=911255352]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 325.0
+offset_top = 40.0
+offset_right = -325.0
+offset_bottom = 102.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 26
+theme_override_fonts/normal_font = ExtResource("2_6jy2e")
+theme_override_fonts/bold_font = ExtResource("2_6jy2e")
+theme_override_fonts/bold_italics_font = ExtResource("2_6jy2e")
+theme_override_fonts/italics_font = ExtResource("2_6jy2e")
+theme_override_fonts/mono_font = ExtResource("2_6jy2e")
+theme_override_font_sizes/normal_font_size = 56
+theme_override_font_sizes/bold_font_size = 56
+theme_override_font_sizes/bold_italics_font_size = 56
+theme_override_font_sizes/italics_font_size = 56
+theme_override_font_sizes/mono_font_size = 56
+bbcode_enabled = true
+text = "SELECT A [color=\"yellow\"]CLASS!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ClassSelection" type="HBoxContainer" parent="ClassSelector" unique_id=867221297]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 139.0
+offset_top = 115.0
+offset_right = -139.0
+offset_bottom = -115.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+script = ExtResource("6_bpafv")
+
+[node name="Class1" type="Button" parent="ClassSelector/ClassSelection" unique_id=1916662505]
+layout_mode = 2
+size_flags_horizontal = 3
+offset_transform_enabled = true
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_1djrs")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_1djrs")
+theme_override_styles/hover = SubResource("StyleBoxFlat_1djrs")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_1djrs")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_1djrs")
+theme_override_styles/focus = SubResource("StyleBoxFlat_1djrs")
+script = ExtResource("4_g8oa6")
+tween_speed = 0.1
+tween_scale = Vector2(1.05, 1.05)
+tween_scale_indent = Vector2(0.95, 0.95)
+
+[node name="BG" type="TextureRect" parent="ClassSelector/ClassSelection/Class1" unique_id=2028250395]
+modulate = Color(0, 0.8311848, 0.15919769, 1)
+show_behind_parent = true
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("5_g8oa6")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="Sorting" type="VBoxContainer" parent="ClassSelector/ClassSelection/Class1" unique_id=607482142]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 11.000061
+offset_top = 12.0
+offset_right = -11.000061
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Icon" type="TextureRect" parent="ClassSelector/ClassSelection/Class1/Sorting" unique_id=1084211323]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 2.3
+mouse_filter = 2
+
+[node name="Panel" type="Panel" parent="ClassSelector/ClassSelection/Class1/Sorting/Icon" unique_id=1911664182]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_nrj1f")
+
+[node name="Name" type="Label" parent="ClassSelector/ClassSelection/Class1/Sorting/Icon" unique_id=801859745]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.999939
+offset_top = -44.0
+offset_right = -5.999939
+grow_horizontal = 2
+grow_vertical = 0
+text = "tank!"
+label_settings = SubResource("LabelSettings_wew43")
+vertical_alignment = 2
+
+[node name="Speed" type="Label" parent="ClassSelector/ClassSelection/Class1/Sorting" unique_id=1991806905]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Speed"
+label_settings = SubResource("LabelSettings_t5fij")
+
+[node name="Progress" type="ProgressBar" parent="ClassSelector/ClassSelection/Class1/Sorting/Speed" unique_id=1702557861]
+layout_mode = 0
+offset_top = 26.0
+offset_right = 220.0
+offset_bottom = 60.285
+size_flags_vertical = 3
+size_flags_stretch_ratio = 5.17
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_ioip1")
+theme_override_styles/fill = SubResource("StyleBoxFlat_pj23d")
+max_value = 5.0
+step = 1.0
+value = 1.0
+show_percentage = false
+
+[node name="Outline" type="Panel" parent="ClassSelector/ClassSelection/Class1/Sorting/Speed/Progress" unique_id=1065811876]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1rrd4")
+
+[node name="Damage" type="Label" parent="ClassSelector/ClassSelection/Class1/Sorting" unique_id=981538565]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Damage"
+label_settings = SubResource("LabelSettings_t5fij")
+
+[node name="Progress" type="ProgressBar" parent="ClassSelector/ClassSelection/Class1/Sorting/Damage" unique_id=212890524]
+layout_mode = 0
+offset_top = 26.0
+offset_right = 220.0
+offset_bottom = 60.285
+size_flags_vertical = 3
+size_flags_stretch_ratio = 5.17
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_ioip1")
+theme_override_styles/fill = SubResource("StyleBoxFlat_pj23d")
+max_value = 5.0
+step = 1.0
+value = 2.0
+show_percentage = false
+
+[node name="Outline" type="Panel" parent="ClassSelector/ClassSelection/Class1/Sorting/Damage/Progress" unique_id=648670001]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1rrd4")
+
+[node name="Reach" type="Label" parent="ClassSelector/ClassSelection/Class1/Sorting" unique_id=1420807590]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Reach"
+label_settings = SubResource("LabelSettings_t5fij")
+
+[node name="Progress" type="ProgressBar" parent="ClassSelector/ClassSelection/Class1/Sorting/Reach" unique_id=965204353]
+layout_mode = 0
+offset_top = 26.0
+offset_right = 220.0
+offset_bottom = 60.285
+size_flags_vertical = 3
+size_flags_stretch_ratio = 5.17
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_ioip1")
+theme_override_styles/fill = SubResource("StyleBoxFlat_pj23d")
+max_value = 5.0
+step = 1.0
+value = 3.0
+show_percentage = false
+
+[node name="Outline" type="Panel" parent="ClassSelector/ClassSelection/Class1/Sorting/Reach/Progress" unique_id=599779727]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1rrd4")
+
+[node name="Ability" type="Label" parent="ClassSelector/ClassSelection/Class1/Sorting" unique_id=2124272410]
+layout_mode = 2
+size_flags_vertical = 3
+text = "ability"
+label_settings = SubResource("LabelSettings_t5fij")
+
+[node name="Progress" type="ProgressBar" parent="ClassSelector/ClassSelection/Class1/Sorting/Ability" unique_id=1839612496]
+layout_mode = 0
+offset_top = 26.0
+offset_right = 220.0
+offset_bottom = 60.285
+size_flags_vertical = 3
+size_flags_stretch_ratio = 5.17
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_ioip1")
+theme_override_styles/fill = SubResource("StyleBoxFlat_pj23d")
+max_value = 5.0
+step = 1.0
+value = 4.0
+show_percentage = false
+
+[node name="Outline" type="Panel" parent="ClassSelector/ClassSelection/Class1/Sorting/Ability/Progress" unique_id=18483016]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1rrd4")
+
+[node name="Class2" type="Button" parent="ClassSelector/ClassSelection" unique_id=916966912]
+layout_mode = 2
+size_flags_horizontal = 3
+offset_transform_enabled = true
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_yyry6")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_yyry6")
+theme_override_styles/hover = SubResource("StyleBoxFlat_yyry6")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_yyry6")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_yyry6")
+theme_override_styles/focus = SubResource("StyleBoxFlat_yyry6")
+script = ExtResource("4_g8oa6")
+tween_speed = 0.1
+tween_scale = Vector2(1.05, 1.05)
+tween_scale_indent = Vector2(0.95, 0.95)
+
+[node name="BG" type="TextureRect" parent="ClassSelector/ClassSelection/Class2" unique_id=1589441432]
+modulate = Color(1, 0, 0.25490198, 1)
+show_behind_parent = true
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_g8oa6")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="Sorting" type="VBoxContainer" parent="ClassSelector/ClassSelection/Class2" unique_id=2018562527]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 11.000061
+offset_top = 12.0
+offset_right = -11.000061
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Icon" type="TextureRect" parent="ClassSelector/ClassSelection/Class2/Sorting" unique_id=889665528]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 2.3
+mouse_filter = 2
+
+[node name="Panel" type="Panel" parent="ClassSelector/ClassSelection/Class2/Sorting/Icon" unique_id=1704654646]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_nrj1f")
+
+[node name="Name" type="Label" parent="ClassSelector/ClassSelection/Class2/Sorting/Icon" unique_id=566608722]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.999939
+offset_top = -44.0
+offset_right = -5.999939
+grow_horizontal = 2
+grow_vertical = 0
+text = "tank!"
+label_settings = SubResource("LabelSettings_wew43")
+vertical_alignment = 2
+
+[node name="Speed" type="Label" parent="ClassSelector/ClassSelection/Class2/Sorting" unique_id=347220746]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Speed"
+label_settings = SubResource("LabelSettings_t5fij")
+
+[node name="Progress" type="ProgressBar" parent="ClassSelector/ClassSelection/Class2/Sorting/Speed" unique_id=1281193287]
+layout_mode = 0
+offset_top = 26.0
+offset_right = 220.0
+offset_bottom = 60.285
+size_flags_vertical = 3
+size_flags_stretch_ratio = 5.17
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_ioip1")
+theme_override_styles/fill = SubResource("StyleBoxFlat_pj23d")
+max_value = 5.0
+step = 1.0
+value = 1.0
+show_percentage = false
+
+[node name="Outline" type="Panel" parent="ClassSelector/ClassSelection/Class2/Sorting/Speed/Progress" unique_id=575906446]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1rrd4")
+
+[node name="Damage" type="Label" parent="ClassSelector/ClassSelection/Class2/Sorting" unique_id=1648943486]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Damage"
+label_settings = SubResource("LabelSettings_t5fij")
+
+[node name="Progress" type="ProgressBar" parent="ClassSelector/ClassSelection/Class2/Sorting/Damage" unique_id=2076475971]
+layout_mode = 0
+offset_top = 26.0
+offset_right = 220.0
+offset_bottom = 60.285
+size_flags_vertical = 3
+size_flags_stretch_ratio = 5.17
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_ioip1")
+theme_override_styles/fill = SubResource("StyleBoxFlat_pj23d")
+max_value = 5.0
+step = 1.0
+value = 2.0
+show_percentage = false
+
+[node name="Outline" type="Panel" parent="ClassSelector/ClassSelection/Class2/Sorting/Damage/Progress" unique_id=1161933245]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1rrd4")
+
+[node name="Reach" type="Label" parent="ClassSelector/ClassSelection/Class2/Sorting" unique_id=1454595087]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Reach"
+label_settings = SubResource("LabelSettings_t5fij")
+
+[node name="Progress" type="ProgressBar" parent="ClassSelector/ClassSelection/Class2/Sorting/Reach" unique_id=2111057647]
+layout_mode = 0
+offset_top = 26.0
+offset_right = 220.0
+offset_bottom = 60.285
+size_flags_vertical = 3
+size_flags_stretch_ratio = 5.17
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_ioip1")
+theme_override_styles/fill = SubResource("StyleBoxFlat_pj23d")
+max_value = 5.0
+step = 1.0
+value = 3.0
+show_percentage = false
+
+[node name="Outline" type="Panel" parent="ClassSelector/ClassSelection/Class2/Sorting/Reach/Progress" unique_id=1475704236]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1rrd4")
+
+[node name="Ability" type="Label" parent="ClassSelector/ClassSelection/Class2/Sorting" unique_id=59631327]
+layout_mode = 2
+size_flags_vertical = 3
+text = "ability"
+label_settings = SubResource("LabelSettings_t5fij")
+
+[node name="Progress" type="ProgressBar" parent="ClassSelector/ClassSelection/Class2/Sorting/Ability" unique_id=213787454]
+layout_mode = 0
+offset_top = 26.0
+offset_right = 220.0
+offset_bottom = 60.285
+size_flags_vertical = 3
+size_flags_stretch_ratio = 5.17
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_ioip1")
+theme_override_styles/fill = SubResource("StyleBoxFlat_pj23d")
+max_value = 5.0
+step = 1.0
+value = 4.0
+show_percentage = false
+
+[node name="Outline" type="Panel" parent="ClassSelector/ClassSelection/Class2/Sorting/Ability/Progress" unique_id=1134369569]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1rrd4")
+
+[node name="Class3" type="Button" parent="ClassSelector/ClassSelection" unique_id=235994704]
+layout_mode = 2
+size_flags_horizontal = 3
+offset_transform_enabled = true
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_ah5xx")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_ah5xx")
+theme_override_styles/hover = SubResource("StyleBoxFlat_ah5xx")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_ah5xx")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_ah5xx")
+theme_override_styles/focus = SubResource("StyleBoxFlat_ah5xx")
+script = ExtResource("4_g8oa6")
+tween_speed = 0.1
+tween_scale = Vector2(1.05, 1.05)
+tween_scale_indent = Vector2(0.95, 0.95)
+
+[node name="BG" type="TextureRect" parent="ClassSelector/ClassSelection/Class3" unique_id=1780991737]
+modulate = Color(0.34117648, 0.30980393, 1, 1)
+show_behind_parent = true
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_g8oa6")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="Sorting" type="VBoxContainer" parent="ClassSelector/ClassSelection/Class3" unique_id=1709098849]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 11.000061
+offset_top = 12.0
+offset_right = -11.000061
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Icon" type="TextureRect" parent="ClassSelector/ClassSelection/Class3/Sorting" unique_id=1428503165]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 2.3
+mouse_filter = 2
+
+[node name="Panel" type="Panel" parent="ClassSelector/ClassSelection/Class3/Sorting/Icon" unique_id=1363315802]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_nrj1f")
+
+[node name="Name" type="Label" parent="ClassSelector/ClassSelection/Class3/Sorting/Icon" unique_id=2040552478]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.999939
+offset_top = -44.0
+offset_right = -5.999939
+grow_horizontal = 2
+grow_vertical = 0
+text = "tank!"
+label_settings = SubResource("LabelSettings_wew43")
+vertical_alignment = 2
+
+[node name="Speed" type="Label" parent="ClassSelector/ClassSelection/Class3/Sorting" unique_id=127616713]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Speed"
+label_settings = SubResource("LabelSettings_t5fij")
+
+[node name="Progress" type="ProgressBar" parent="ClassSelector/ClassSelection/Class3/Sorting/Speed" unique_id=1160322658]
+layout_mode = 0
+offset_top = 26.0
+offset_right = 220.0
+offset_bottom = 60.285
+size_flags_vertical = 3
+size_flags_stretch_ratio = 5.17
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_ioip1")
+theme_override_styles/fill = SubResource("StyleBoxFlat_pj23d")
+max_value = 5.0
+step = 1.0
+value = 1.0
+show_percentage = false
+
+[node name="Outline" type="Panel" parent="ClassSelector/ClassSelection/Class3/Sorting/Speed/Progress" unique_id=1696603583]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1rrd4")
+
+[node name="Damage" type="Label" parent="ClassSelector/ClassSelection/Class3/Sorting" unique_id=138574700]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Damage"
+label_settings = SubResource("LabelSettings_t5fij")
+
+[node name="Progress" type="ProgressBar" parent="ClassSelector/ClassSelection/Class3/Sorting/Damage" unique_id=1659919324]
+layout_mode = 0
+offset_top = 26.0
+offset_right = 220.0
+offset_bottom = 60.285
+size_flags_vertical = 3
+size_flags_stretch_ratio = 5.17
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_ioip1")
+theme_override_styles/fill = SubResource("StyleBoxFlat_pj23d")
+max_value = 5.0
+step = 1.0
+value = 2.0
+show_percentage = false
+
+[node name="Outline" type="Panel" parent="ClassSelector/ClassSelection/Class3/Sorting/Damage/Progress" unique_id=1831893002]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1rrd4")
+
+[node name="Reach" type="Label" parent="ClassSelector/ClassSelection/Class3/Sorting" unique_id=18497922]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Reach"
+label_settings = SubResource("LabelSettings_t5fij")
+
+[node name="Progress" type="ProgressBar" parent="ClassSelector/ClassSelection/Class3/Sorting/Reach" unique_id=1142690309]
+layout_mode = 0
+offset_top = 26.0
+offset_right = 220.0
+offset_bottom = 60.285
+size_flags_vertical = 3
+size_flags_stretch_ratio = 5.17
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_ioip1")
+theme_override_styles/fill = SubResource("StyleBoxFlat_pj23d")
+max_value = 5.0
+step = 1.0
+value = 3.0
+show_percentage = false
+
+[node name="Outline" type="Panel" parent="ClassSelector/ClassSelection/Class3/Sorting/Reach/Progress" unique_id=1223349738]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1rrd4")
+
+[node name="Ability" type="Label" parent="ClassSelector/ClassSelection/Class3/Sorting" unique_id=1270786389]
+layout_mode = 2
+size_flags_vertical = 3
+text = "ability"
+label_settings = SubResource("LabelSettings_t5fij")
+
+[node name="Progress" type="ProgressBar" parent="ClassSelector/ClassSelection/Class3/Sorting/Ability" unique_id=2000671600]
+layout_mode = 0
+offset_top = 26.0
+offset_right = 220.0
+offset_bottom = 60.285
+size_flags_vertical = 3
+size_flags_stretch_ratio = 5.17
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_ioip1")
+theme_override_styles/fill = SubResource("StyleBoxFlat_pj23d")
+max_value = 5.0
+step = 1.0
+value = 4.0
+show_percentage = false
+
+[node name="Outline" type="Panel" parent="ClassSelector/ClassSelection/Class3/Sorting/Ability/Progress" unique_id=248702506]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1rrd4")
+
 [connection signal="pressed" from="Leave" to="." method="_on_leave_pressed"]
+[connection signal="pressed" from="Code" to="." method="_on_code_pressed"]
+[connection signal="pressed" from="ClassSelector/ClassSelection/Class1" to="ClassSelector/ClassSelection" method="_on_class_1_pressed"]
+[connection signal="pressed" from="ClassSelector/ClassSelection/Class2" to="ClassSelector/ClassSelection" method="_on_class_2_pressed"]
+[connection signal="pressed" from="ClassSelector/ClassSelection/Class3" to="ClassSelector/ClassSelection" method="_on_class_3_pressed"]

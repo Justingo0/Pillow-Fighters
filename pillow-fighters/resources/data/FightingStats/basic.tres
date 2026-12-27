@@ -1,8 +1,0 @@
-[gd_resource type="Resource" script_class="FighterStats" format=3 uid="uid://di8efsp1v153t"]
-
-[ext_resource type="Script" uid="uid://oho5v8ffvu5s" path="res://resources/managers/Fighters/fighter_stats.gd" id="1_8mdkb"]
-
-[resource]
-script = ExtResource("1_8mdkb")
-SPEED = 50.0
-metadata/_custom_type_script = "uid://oho5v8ffvu5s"

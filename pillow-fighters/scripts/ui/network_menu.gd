@@ -33,14 +33,11 @@ func on_disconnect():
 func on_connection_failed():
 	print("Connection Failed.")
 
-#func _on_leave_pressed() -> void:
-	#if multiplayer.multiplayer_peer:
-		#NetworkHandler.disconnect_client()
-	#if multiplayer.is_server():
-		#NetworkHandler.disconnect_host()
-
 func _on_line_edit_editing_toggled(toggled_on: bool) -> void:
 	if not toggled_on:
 		line_edit.visible = false
 		line_edit.text = ""
 		join.text = "Join Server"
+
+func _on_quit_pressed() -> void:
+	get_tree().quit()

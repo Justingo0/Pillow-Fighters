@@ -2,14 +2,23 @@ extends CharacterBody2D
 
 @onready var arm_axis = $ArmAxis
 @onready var hitbox = $ArmAxis/Hitbox
-@onready var damage_indicator = preload("uid://cl4rrowfxo4ni")
+@onready var damage_indicator = preload("res://scenes/ui/damage_indicator.tscn")
 @onready var game_menu: Control = $"../CanvasLayer/GameMenu"
 @onready var body: Sprite2D = $Body
 @onready var animator: AnimationPlayer = $Animator
 @onready var invincibility_timer: Timer = $InvincibilityTimer
 @onready var stun_timer: Timer = $StunTimer
 @onready var load_time: Timer = $LoadTime
+@onready var multiplayer_spawner: MultiplayerSpawner = $"../MultiplayerSpawner"
 
+@onready var color_rect: ColorRect = $ArmAxis/AnimAxis/ColorRect
+@onready var outline: ColorRect = $ArmAxis/AnimAxis/Outline
+@onready var hitbox_shape: CollisionShape2D = $ArmAxis/Hitbox/CollisionShape2D
+
+@export var class_id:StringName:
+	set(new_val):
+		class_id = new_val
+		set_class_params()
 @export var type:FighterStats
 
 enum states {idle, stunned, dead}
@@ -34,13 +43,26 @@ var knockback_velocity:Vector2
 func _enter_tree() -> void:
 	set_multiplayer_authority(name.to_int())
 
+func set_class_params():
+	if class_id == &"": return
+	type = ClassRegistry.get_class_resource(class_id)
+	#print(type)
+	if not color_rect or not hitbox_shape or not outline: return
+	hitbox_shape.position = Vector2((type.PILLOW_LENGTH-color_rect.size.x)/2,0)
+	color_rect.size = Vector2(type.PILLOW_LENGTH, type.PILLOW_THICKNESS)
+	outline.size = Vector2(type.PILLOW_LENGTH+6, type.PILLOW_THICKNESS+6)
+	hitbox_shape.shape.size = Vector2(type.PILLOW_LENGTH, type.PILLOW_THICKNESS) + Vector2(41, 16)
+
 func _ready() -> void:
 	current_rotation = arm_axis.rotation
 	last_rotation = arm_axis.rotation
-	print("Client #" + name + " Initialized.")
+	
+	set_class_params()
 	
 	if is_multiplayer_authority():
 		game_menu.update_health(health,max_health)
+		print("Client #" + name + " Initialized.")
+		#print(type, " and ", class_id)
 
 func _physics_process(delta: float) -> void:
 	if not is_multiplayer_authority(): return
@@ -53,7 +75,7 @@ func _physics_process(delta: float) -> void:
 		for contact in hitbox_contacts.duplicate():
 			if contact and contact is CharacterBody2D and contact.has_method("take_damage"):
 				swing_velocity = min(0.3, swing_velocity)
-				contact.take_damage(floor(5*swing_velocity*10), 450.0*swing_velocity*4, name.to_int())
+				contact.take_damage(floor(5*swing_velocity*10*type.DAMAGE_MULTIPLIER), 450.0*swing_velocity*4*type.KNOCKBACK_MULTIPLIER, name.to_int())
 				hitbox_contacts.erase(contact)
 	last_rotation = current_rotation
 	
@@ -63,7 +85,7 @@ func _physics_process(delta: float) -> void:
 func movement(delta:float):
 	var input_dir = Input.get_vector("moveLeft", "moveRight", "moveUp", "moveDown")
 	var target_velocity = (type.SPEED*400) * delta * input_dir
-	if state == states.stunned:
+	if state != states.idle or health == 0:
 		knockback_velocity = knockback_velocity.move_toward(Vector2.ZERO, (type.SPEED*50)*delta)
 		velocity = knockback_velocity
 		return
@@ -75,10 +97,18 @@ func take_damage(damage_dealt:int, knockback:float, attacker_peer_id:int):
 @rpc("any_peer", "call_local", "reliable")
 func server_damage(damage_dealt:int, knockback:float, attacker_peer_id:int):
 	if not multiplayer.is_server(): return
-	if state == states.dead or not invincibility_timer.is_stopped(): return
+	if health == 0 or not invincibility_timer.is_stopped(): return
 	
-	health -= damage_dealt
+	health = max(0, health-damage_dealt)
 	invincibility_timer.start()
+	if health <= 0:
+		state = states.dead
+		collision_layer = 0
+		collision_mask = 0
+		die()
+	else:
+		state = states.stunned
+	#print(state, ", Health: ", health)
 	
 	var verified_attacker_id := multiplayer.get_remote_sender_id()
 	client_damage.rpc(health, damage_dealt, knockback, verified_attacker_id)
@@ -87,25 +117,41 @@ func server_damage(damage_dealt:int, knockback:float, attacker_peer_id:int):
 func client_damage(new_health:int, damage_dealt:int, knockback:float, attacker_peer_id:int) -> void:
 	if multiplayer.get_remote_sender_id() != 1: return
 	
+	health = new_health
+	stun_timer.start()
+	
 	var ind = damage_indicator.instantiate()
 	ind.get_child(0).text = str(damage_dealt)
 	ind.global_position = global_position
 	get_tree().current_scene.add_child(ind)
 	
-	health = new_health
-	state = states.stunned
-	stun_timer.start()
-	
 	var attacker = get_tree().current_scene.get_node_or_null(str(attacker_peer_id))
 	if attacker:
 		apply_knockback(knockback, attacker)
 	
-	animator.play("damage")
+	if health <= 0:
+		animator.play("death")
+		state = states.dead
+	else:
+		animator.play("damage")
+		state = states.stunned
+	
 	var init = body.position
 	for i in range(10):
 		body.position = GameFunctions.get_shake_pos(6, init)
 		await get_tree().process_frame
 	body.position = init
+
+func die():
+	if not multiplayer.is_server(): return
+	await get_tree().create_timer(3).timeout
+	var peer_id := name.to_int()
+	multiplayer_spawner.despawn_player(peer_id)
+
+func _exit_tree() -> void:
+	# Only show the UI on the specific client whose player just died
+	if is_multiplayer_authority():
+		game_menu.class_select()
 
 @rpc("any_peer", "call_local", "reliable")
 func set_spawn_position(pos: Vector2) -> void:

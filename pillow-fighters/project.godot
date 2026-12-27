@@ -18,6 +18,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 NetworkHandler="*uid://blnt30b05hhdk"
+ClassRegistry="*uid://il6kgblqsjcl"
 
 [display]
 
