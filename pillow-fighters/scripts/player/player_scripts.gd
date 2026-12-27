@@ -15,10 +15,7 @@ extends CharacterBody2D
 @onready var outline: ColorRect = $ArmAxis/AnimAxis/Outline
 @onready var hitbox_shape: CollisionShape2D = $ArmAxis/Hitbox/CollisionShape2D
 
-@export var class_id:StringName:
-	set(new_val):
-		class_id = new_val
-		set_class_params()
+@export var class_id:StringName
 @export var type:FighterStats
 
 enum states {idle, stunned, dead}
@@ -51,6 +48,7 @@ func set_class_params():
 	hitbox_shape.position = Vector2((type.PILLOW_LENGTH-color_rect.size.x)/2,0)
 	color_rect.size = Vector2(type.PILLOW_LENGTH, type.PILLOW_THICKNESS)
 	outline.size = Vector2(type.PILLOW_LENGTH+6, type.PILLOW_THICKNESS+6)
+	hitbox_shape.shape = hitbox_shape.shape.duplicate()
 	hitbox_shape.shape.size = Vector2(type.PILLOW_LENGTH, type.PILLOW_THICKNESS) + Vector2(41, 16)
 
 func _ready() -> void:

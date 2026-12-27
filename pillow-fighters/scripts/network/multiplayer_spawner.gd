@@ -44,7 +44,8 @@ func request_respawn(class_id:StringName="") -> void:
 			"peer_id": peer_id,
 			"class_id": class_id
 		})
-		spawned.emit(new_player)
+		if peer_id == 1:
+			spawned.emit(new_player)
 		new_player.set_spawn_position.rpc_id(new_player.get_multiplayer_authority(), spawns.pick_random().global_position)
 
 func _spawn_player_custom(data: Dictionary) -> Node:
