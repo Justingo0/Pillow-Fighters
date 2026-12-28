@@ -101,18 +101,6 @@ tween_speed = 0.1
 tween_scale = Vector2(1.05, 1.05)
 tween_scale_indent = Vector2(0.95, 0.95)
 
-[node name="Outline" type="TextureRect" parent="Actions/Join" unique_id=1635535883]
-show_behind_parent = true
-texture_filter = 1
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = ExtResource("6_fyht5")
-stretch_mode = 1
-
 [node name="LineEdit" type="LineEdit" parent="Actions/Join" unique_id=1199680251]
 visible = false
 layout_mode = 1
@@ -125,7 +113,7 @@ focus_mode = 1
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_uneditable_color = Color(1, 1, 1, 1)
 theme_override_colors/font_selected_color = Color(1, 1, 1, 1)
-theme_override_colors/font_outline_color = Color(0.4509804, 0.4509804, 0.4509804, 1)
+theme_override_colors/font_outline_color = Color(0.47007585, 0.47007585, 0.47007596, 1)
 theme_override_colors/font_placeholder_color = Color(1, 1, 1, 1)
 theme_override_constants/outline_size = 24
 theme_override_fonts/font = ExtResource("2_pr0yb")
@@ -135,6 +123,18 @@ placeholder_text = "Enter IP Address"
 alignment = 1
 emoji_menu_enabled = false
 select_all_on_focus = true
+
+[node name="Outline" type="TextureRect" parent="Actions/Join" unique_id=1635535883]
+show_behind_parent = true
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("6_fyht5")
+stretch_mode = 1
 
 [node name="Panel" type="Panel" parent="Actions/Join" unique_id=805612769]
 layout_mode = 1
@@ -147,7 +147,7 @@ mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_p7o00")
 
 [node name="Create" type="Button" parent="Actions" unique_id=891191172]
-modulate = Color(0, 1, 0.25490198, 1)
+modulate = Color(0.95310277, 0.82953423, 0, 1)
 texture_filter = 1
 layout_mode = 2
 size_flags_vertical = 3
