@@ -1,0 +1,13 @@
+[gd_resource type="Resource" format=3 uid="uid://dqvdd6dpvdl3b"]
+
+[ext_resource type="Script" uid="uid://ntbucn1rwose" path="res://resources/data/fighters/tank/tank.gd" id="1_qp178"]
+
+[resource]
+script = ExtResource("1_qp178")
+NAME = "Tank"
+DESCRIPTION = "YOU ARE DED. NOT BIG SUPRISE!"
+SPEED = 35.0
+DAMAGE_MULTIPLIER = 2.0
+SWING_VELOCITY = 0.2
+PILLOW_LENGTH = 100.0
+metadata/_custom_type_script = "uid://oho5v8ffvu5s"

@@ -1,15 +1,17 @@
 extends CharacterBody2D
 
-@onready var arm_axis = $ArmAxis
-@onready var hitbox = $ArmAxis/Hitbox
 @onready var damage_indicator = preload("res://scenes/ui/damage_indicator.tscn")
 @onready var game_menu: Control = $"../CanvasLayer/GameMenu"
+@onready var multiplayer_spawner: MultiplayerSpawner = $"../MultiplayerSpawner"
+
+@onready var arm_axis = $ArmAxis
+@onready var hitbox = $ArmAxis/Hitbox
 @onready var body: Sprite2D = $Body
 @onready var animator: AnimationPlayer = $Animator
 @onready var invincibility_timer: Timer = $InvincibilityTimer
 @onready var stun_timer: Timer = $StunTimer
 @onready var load_time: Timer = $LoadTime
-@onready var multiplayer_spawner: MultiplayerSpawner = $"../MultiplayerSpawner"
+@onready var ability_cooldown: Timer = $AbilityCooldown
 
 @onready var color_rect: ColorRect = $ArmAxis/AnimAxis/ColorRect
 @onready var outline: ColorRect = $ArmAxis/AnimAxis/Outline
@@ -59,6 +61,7 @@ func _ready() -> void:
 	
 	if is_multiplayer_authority():
 		game_menu.update_health(health,max_health)
+		game_menu.set_up_ability(type)
 		print("Client #" + name + " Initialized.")
 		#print(type, " and ", class_id)
 
@@ -76,6 +79,9 @@ func _physics_process(delta: float) -> void:
 				contact.take_damage(floor(5*swing_velocity*10*type.DAMAGE_MULTIPLIER), 450.0*swing_velocity*4*type.KNOCKBACK_MULTIPLIER, name.to_int())
 				hitbox_contacts.erase(contact)
 	last_rotation = current_rotation
+	
+	if Input.is_action_pressed("playerAbility"):
+		fire_ability()
 	
 	movement(delta)
 	move_and_slide()
@@ -145,6 +151,24 @@ func die():
 	await get_tree().create_timer(3).timeout
 	var peer_id := name.to_int()
 	multiplayer_spawner.despawn_player(peer_id)
+
+func fire_ability():
+	server_fire_ability.rpc_id(1)
+
+@rpc("any_peer", "call_local", "reliable")
+func server_fire_ability():
+	if not multiplayer.is_server(): return
+	if not ability_cooldown.is_stopped(): return
+	type.main_ability(self)
+	ability_cooldown.wait_time = type.ABILITY_COOLDOWN
+	ability_cooldown.start()
+
+@rpc("any_peer", "call_local", "reliable")
+func client_fire_ability(args:Dictionary):
+	if multiplayer.get_remote_sender_id() != 1: return
+	type.client_fire(self, args)
+	if is_multiplayer_authority():
+		game_menu.on_ability_fired()
 
 func _exit_tree() -> void:
 	# Only show the UI on the specific client whose player just died

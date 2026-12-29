@@ -8,6 +8,12 @@ extends Control
 @onready var class_selection: HBoxContainer = $ClassSelector/ClassSelection
 @onready var class_selector: Control = $ClassSelector
 
+@onready var ability_button: TextureRect = $AbilityButton/Icon
+@onready var fill: Panel = $AbilityButton/Icon/Fill
+@onready var time: Label = $AbilityButton/Time
+@onready var ability_timer: Timer = $AbilityButton/AbilityTimer
+
+var ability_resource:FighterStats
 
 func _ready() -> void:
 	NetworkHandler.on_connection_success.connect(on_connected)
@@ -15,10 +21,18 @@ func _ready() -> void:
 	health_bar.hide()
 
 func on_connected():
-	visible = true
+	show()
 
 func on_disconnect():
-	visible = false
+	hide()
+
+func _physics_process(_delta: float) -> void:
+	if not ability_timer.is_stopped():
+		fill.scale.y = ability_timer.time_left/ability_resource.ABILITY_COOLDOWN
+		time.text = str(floor(ability_timer.time_left*10)/10)
+	else:
+		fill.hide()
+		time.hide()
 
 func update_health(health:int,max_health:int):
 	health_bar.value = health
@@ -37,6 +51,16 @@ func update_health(health:int,max_health:int):
 		camera.offset = GameFunctions.get_shake_pos(3, init)
 		await get_tree().process_frame
 	camera.offset = init
+
+func set_up_ability(class_resource:FighterStats):
+	ability_timer.wait_time = class_resource.ABILITY_COOLDOWN
+	ability_button.texture = class_resource.ABILITY_ICON
+	ability_resource = class_resource
+
+func on_ability_fired():
+	ability_timer.start()
+	fill.show()
+	time.show()
 
 func on_dead():
 	var tween = create_tween()

@@ -15,6 +15,7 @@ func set_class_tiles():
 		var class_resource = class_list.pick_random()
 		var class_selector = get_child(i)
 		class_selector.get_node("Sorting/Icon/Name").text = ClassRegistry.get_class_resource(class_resource).NAME + "!"
+		class_selector.get_node("Sorting/Icon/Description").text = ClassRegistry.get_class_resource(class_resource).DESCRIPTION
 		class_list.erase(class_resource)
 		selected_classes.append(class_resource)
 

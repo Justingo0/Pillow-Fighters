@@ -117,6 +117,9 @@ autostart = true
 wait_time = 0.35
 one_shot = true
 
+[node name="AbilityCooldown" type="Timer" parent="." unique_id=3337196]
+one_shot = true
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=590177160]
 shape = SubResource("RectangleShape2D_p7o00")
 

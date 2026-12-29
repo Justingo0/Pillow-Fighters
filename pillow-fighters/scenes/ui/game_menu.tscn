@@ -59,6 +59,11 @@ bg_color = Color(0.1, 0.1, 0.1, 0.6)
 font = ExtResource("2_6jy2e")
 font_size = 35
 
+[sub_resource type="LabelSettings" id="LabelSettings_3rbob"]
+font = ExtResource("2_6jy2e")
+font_size = 19
+font_color = Color(1, 1, 1, 0.6745098)
+
 [sub_resource type="LabelSettings" id="LabelSettings_t5fij"]
 font = ExtResource("2_6jy2e")
 font_size = 23
@@ -92,6 +97,21 @@ border_width_top = 4
 border_width_right = 4
 border_width_bottom = 4
 border_color = Color(0.34117648, 0.30980393, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wew43"]
+bg_color = Color(0.1, 0.1, 0.1, 0.6)
+
+[sub_resource type="LabelSettings" id="LabelSettings_pj23d"]
+font = ExtResource("2_6jy2e")
+font_size = 22
+outline_size = 15
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_hxrvi"]
+font = ExtResource("2_6jy2e")
+font_size = 37
+outline_size = 19
+outline_color = Color(0, 0, 0, 1)
 
 [node name="GameMenu" type="Control" unique_id=966380266]
 layout_mode = 3
@@ -244,6 +264,7 @@ grow_vertical = 2
 mouse_filter = 2
 
 [node name="ClassSelector" type="Control" parent="." unique_id=2098595951]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -355,18 +376,28 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_nrj1f")
 
 [node name="Name" type="Label" parent="ClassSelector/ClassSelection/Class1/Sorting/Icon" unique_id=801859745]
 layout_mode = 1
-anchors_preset = 12
-anchor_top = 1.0
+anchors_preset = 10
 anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 5.999939
-offset_top = -44.0
-offset_right = -5.999939
+offset_left = 5.0
+offset_right = -5.0
+offset_bottom = 38.0
 grow_horizontal = 2
-grow_vertical = 0
 text = "tank!"
 label_settings = SubResource("LabelSettings_wew43")
 vertical_alignment = 2
+
+[node name="Description" type="Label" parent="ClassSelector/ClassSelection/Class1/Sorting/Icon" unique_id=54264006]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 5.0
+offset_top = 36.0
+offset_right = -5.0
+offset_bottom = 133.0
+grow_horizontal = 2
+text = "Use \"Lunge\" to stack damage, close the gap between opponents, or retreat for safety."
+label_settings = SubResource("LabelSettings_3rbob")
+autowrap_mode = 2
 
 [node name="Speed" type="Label" parent="ClassSelector/ClassSelection/Class1/Sorting" unique_id=1991806905]
 layout_mode = 2
@@ -553,18 +584,28 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_nrj1f")
 
 [node name="Name" type="Label" parent="ClassSelector/ClassSelection/Class2/Sorting/Icon" unique_id=566608722]
 layout_mode = 1
-anchors_preset = 12
-anchor_top = 1.0
+anchors_preset = 10
 anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 5.999939
-offset_top = -44.0
-offset_right = -5.999939
+offset_left = 5.0
+offset_right = -5.0
+offset_bottom = 38.0
 grow_horizontal = 2
-grow_vertical = 0
 text = "tank!"
 label_settings = SubResource("LabelSettings_wew43")
 vertical_alignment = 2
+
+[node name="Description" type="Label" parent="ClassSelector/ClassSelection/Class2/Sorting/Icon" unique_id=493097985]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 5.0
+offset_top = 36.0
+offset_right = -5.0
+offset_bottom = 133.0
+grow_horizontal = 2
+text = "Use \"Lunge\" to stack damage, close the gap between opponents, or retreat for safety."
+label_settings = SubResource("LabelSettings_3rbob")
+autowrap_mode = 2
 
 [node name="Speed" type="Label" parent="ClassSelector/ClassSelection/Class2/Sorting" unique_id=347220746]
 layout_mode = 2
@@ -751,18 +792,28 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_nrj1f")
 
 [node name="Name" type="Label" parent="ClassSelector/ClassSelection/Class3/Sorting/Icon" unique_id=2040552478]
 layout_mode = 1
-anchors_preset = 12
-anchor_top = 1.0
+anchors_preset = 10
 anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 5.999939
-offset_top = -44.0
-offset_right = -5.999939
+offset_left = 5.0
+offset_right = -5.0
+offset_bottom = 38.0
 grow_horizontal = 2
-grow_vertical = 0
 text = "tank!"
 label_settings = SubResource("LabelSettings_wew43")
 vertical_alignment = 2
+
+[node name="Description" type="Label" parent="ClassSelector/ClassSelection/Class3/Sorting/Icon" unique_id=1660064469]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 5.0
+offset_top = 36.0
+offset_right = -5.0
+offset_bottom = 133.0
+grow_horizontal = 2
+text = "Use \"Lunge\" to stack damage, close the gap between opponents, or retreat for safety."
+label_settings = SubResource("LabelSettings_3rbob")
+autowrap_mode = 2
 
 [node name="Speed" type="Label" parent="ClassSelector/ClassSelection/Class3/Sorting" unique_id=127616713]
 layout_mode = 2
@@ -887,6 +938,76 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_1rrd4")
+
+[node name="AbilityButton" type="Control" parent="." unique_id=2052695498]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -115.0
+offset_top = -115.0
+offset_right = -40.0
+offset_bottom = -40.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="Icon" type="TextureRect" parent="AbilityButton" unique_id=690745034]
+clip_children = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_g8oa6")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Fill" type="Panel" parent="AbilityButton/Icon" unique_id=1498633523]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 1)
+theme_override_styles/panel = SubResource("StyleBoxFlat_wew43")
+
+[node name="Time" type="Label" parent="AbilityButton" unique_id=996758874]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "99.9"
+label_settings = SubResource("LabelSettings_pj23d")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AbilityTimer" type="Timer" parent="AbilityButton" unique_id=1715315038]
+one_shot = true
+
+[node name="Keybind" type="Label" parent="AbilityButton" unique_id=1671482578]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 53.0
+offset_top = -27.0
+offset_right = 13.0
+offset_bottom = 14.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "e"
+label_settings = SubResource("LabelSettings_hxrvi")
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [connection signal="pressed" from="Leave" to="." method="_on_leave_pressed"]
 [connection signal="pressed" from="Code" to="." method="_on_code_pressed"]

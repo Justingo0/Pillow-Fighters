@@ -1,0 +1,9 @@
+[gd_resource type="Resource" format=3 uid="uid://di8efsp1v153t"]
+
+[ext_resource type="Texture2D" uid="uid://cas6dekfbuicj" path="res://assets/ui/menu_background_small.png" id="1_eye40"]
+[ext_resource type="Script" uid="uid://4jv4j5dcm821" path="res://resources/data/fighters/basic/basic.gd" id="1_sb6bh"]
+
+[resource]
+script = ExtResource("1_sb6bh")
+ABILITY_ICON = ExtResource("1_eye40")
+metadata/_custom_type_script = "uid://oho5v8ffvu5s"
